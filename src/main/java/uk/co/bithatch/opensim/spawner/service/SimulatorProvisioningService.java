@@ -3,6 +3,8 @@ package uk.co.bithatch.opensim.spawner.service;
 import static uk.co.bithatch.opensim.spawner.domain.SpawnerStrings.normalize;
 
 import java.io.InputStream;
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -92,8 +94,17 @@ public Map<String, Object> getContainerGroupStatus(String name) {
 	var map = new LinkedHashMap<String, Object>(super.getContainerGroupStatus(name));
 	var sim = get(name);
 	var cfg = new OpenSimSimulatorConfiguration(sim, properties);
+	var baseURL = cfg.getBaseURL();
 	map.put("baseHostName", cfg.getBaseHostName());
-	map.put("baseURL", cfg.getBaseURL().toString());
+	map.put("baseURL", baseURL.toString());
+	map.put("publicPort", cfg.getPublicPort());
+	
+	try {
+		URL url = new URL(baseURL.getProtocol(), baseURL.getHost(), cfg.getPublicPort(), baseURL.getFile());
+		map.put("publicURL", url.toString());
+	} catch (MalformedURLException e) {
+		throw new IllegalStateException("Failed to construct public URL for simulator " + name + ".", e);
+	}
 	return map;
 }
 

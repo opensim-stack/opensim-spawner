@@ -70,6 +70,11 @@ public class OpenSimSimulatorConfiguration implements SimulatorConfiguration {
 			throw new IllegalStateException("Invalid BaseURL in OpenSim.ini: " + ini.section("Const").get("BaseURL"), e);
 		}
 	}
+
+	@Override
+	public int getPublicPort() {
+		return ini.section("Const").getInt("PublicPort", 9000);
+	}
     
 
 }

@@ -72,8 +72,8 @@ const normalizeMapHost = (hostname) => {
 const buildWorldMapUrl = (status) => {
 const regionX = Number(status?.region?.x);
 const regionY = Number(status?.region?.y);
-if(status && status.baseUrl) {
-    const url = status.baseUrl; 
+if(status && status.publicURL) {
+    const url = status.publicURL; 
     return `${url}/map-1-${regionX}-${regionY}-objects.jpg`;
 }
 else {

@@ -7,4 +7,6 @@ public interface SimulatorConfiguration {
 	String getBaseHostName();
 
 	URL getBaseURL();
+	
+	int getPublicPort();
 }
