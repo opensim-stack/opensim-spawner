@@ -124,6 +124,11 @@ public abstract class AbstractContainerGroupProvisioningService<
 
         onDeleteContainerGroup(name);
     }
+    
+    public final T get(String name) {
+		return stateRepository.load(name)
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Container group " + name + " not found."));
+	}
 
     public synchronized void restart(String name) {
         LOG.info("Restarting container group {}.", name);

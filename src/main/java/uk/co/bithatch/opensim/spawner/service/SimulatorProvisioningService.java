@@ -16,6 +16,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import uk.co.bithatch.opensim.spawner.config.OpenSimSimulatorConfiguration;
 import uk.co.bithatch.opensim.spawner.config.SpawnerProperties;
 import uk.co.bithatch.opensim.spawner.domain.RegionInstanceData;
 import uk.co.bithatch.opensim.spawner.domain.SimulatorInstanceData;
@@ -85,6 +86,16 @@ public class SimulatorProvisioningService extends AbstractContainerGroupProvisio
 
     return false;
   }
+
+	@Override
+public Map<String, Object> getContainerGroupStatus(String name) {
+	var map = new LinkedHashMap<String, Object>(super.getContainerGroupStatus(name));
+	var sim = get(name);
+	var cfg = new OpenSimSimulatorConfiguration(sim, properties);
+	map.put("baseHostName", cfg.getBaseHostName());
+	map.put("baseURL", cfg.getBaseURL().toString());
+	return map;
+}
 
 	public void importOAR(String simulatorName, String region, InputStream archiveStream, String archiveFileName, boolean merge, boolean skipAssets) {
 
