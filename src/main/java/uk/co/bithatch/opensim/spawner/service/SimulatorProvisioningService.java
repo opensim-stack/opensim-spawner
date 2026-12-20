@@ -98,13 +98,7 @@ public Map<String, Object> getContainerGroupStatus(String name) {
 	map.put("baseHostName", cfg.getBaseHostName());
 	map.put("baseURL", baseURL.toString());
 	map.put("publicPort", cfg.getPublicPort());
-	
-	try {
-		URL url = new URL(baseURL.getProtocol(), baseURL.getHost(), cfg.getPublicPort(), baseURL.getFile());
-		map.put("publicURL", url.toString());
-	} catch (MalformedURLException e) {
-		throw new IllegalStateException("Failed to construct public URL for simulator " + name + ".", e);
-	}
+	map.put("publicURL", cfg.getPublicURL());
 	return map;
 }
 

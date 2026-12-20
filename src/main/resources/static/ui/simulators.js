@@ -70,20 +70,14 @@ const normalizeMapHost = (hostname) => {
 };
 
 const buildWorldMapUrl = (status) => {
-const regionX = Number(status?.region?.x);
-const regionY = Number(status?.region?.y);
-if(status && status.publicURL) {
-    const url = status.publicURL; 
-    return `${url}/map-1-${regionX}-${regionY}-objects.jpg`;
-}
-else {
   const port = Number(status?.port);
+  const regionX = Number(status?.region?.x);
+  const regionY = Number(status?.region?.y);
   const host = normalizeMapHost(window.location.hostname);
   if (!host || !Number.isFinite(port) || port <= 0 || !Number.isFinite(regionX) || !Number.isFinite(regionY)) {
     return null;
   }
-  return `http://${host}:${port}/map-1-${regionX}-${regionY}-objects.jpg`;
-  }
+  return `/maps/map-1-${regionX}-${regionY}-objects.jpg`;
 };
 
 const normalizedLevel = (status) => String(status?.level || '').trim().toUpperCase();

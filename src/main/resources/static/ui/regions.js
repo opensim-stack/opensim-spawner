@@ -79,24 +79,14 @@ const normalizeMapHost = (hostname) => {
 };
 
 const buildWorldMapUrl = (region) => {
-    
-    const x = Number(region?.x);
-    const y = Number(region?.y);
-    
-    if(simulatorStatus && simulatorStatus.publicURL) {
-        const url = simulatorStatus.publicURL; 
-        return `${url}/map-1-${x}-${y}-objects.jpg`;
-    }
-    else {
-        const host = normalizeMapHost(window.location.hostname);
-        const port = Number(simulatorStatus?.port);
-        if (!host || !Number.isFinite(port) || port <= 0 || !Number.isFinite(x) || !Number.isFinite(y)) {
-          return null;
-        }
-        return `http://${host}:${port}/map-1-${x}-${y}-objects.jpg`;
-    }
-    
-  
+  const host = normalizeMapHost(window.location.hostname);
+  const port = Number(simulatorStatus?.port);
+  const x = Number(region?.x);
+  const y = Number(region?.y);
+  if (!host || !Number.isFinite(port) || port <= 0 || !Number.isFinite(x) || !Number.isFinite(y)) {
+    return null;
+  }
+  return `/maps/map-1-${x}-${y}-objects.jpg`;
 };
 
 const clampGridSize = (value) => {

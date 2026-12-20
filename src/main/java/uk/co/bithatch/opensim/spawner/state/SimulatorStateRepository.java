@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import uk.co.bithatch.opensim.spawner.config.SpawnerProperties;
 import uk.co.bithatch.opensim.spawner.domain.RegionInstanceData;
 import uk.co.bithatch.opensim.spawner.domain.SimulatorInstanceData;
+import uk.co.bithatch.opensim.spawner.domain.SimulatorLevel;
 
 @Component
 public class SimulatorStateRepository extends AbstractStateRepository<SimulatorInstanceData> {
@@ -47,6 +48,22 @@ public class SimulatorStateRepository extends AbstractStateRepository<SimulatorI
 			}
     	}
 		return Optional.empty();
+	}
+
+	public SimulatorInstanceData controllingSimulator() {
+		var first = list().stream().findFirst();
+		if(first.isPresent()) {
+			var firstSimulator = first.get();
+			if(firstSimulator.getLevel() == SimulatorLevel.STANDALONE) {
+				return firstSimulator;
+			}
+			else {
+				return list().stream().filter(s -> s.getLevel() == SimulatorLevel.ROBUST).findFirst().orElseThrow(() -> new IllegalStateException("No robust simulator instance found."));
+			}
+		}
+		else {
+			throw new IllegalStateException("No simulator instance found.");
+		}
 	}
 
 }
