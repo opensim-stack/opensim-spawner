@@ -9,7 +9,6 @@ public class SimulatorInstanceData extends ContainerGroupInstanceData<SimulatorL
 	private String ownerEmail;
 	private String ownerPassword;
 	private RegionInstanceData[] regions;
-	private boolean hypergridEnabled;
 	
 	public RegionInstanceData[] getRegions() {
 		return regions;
@@ -73,14 +72,6 @@ public class SimulatorInstanceData extends ContainerGroupInstanceData<SimulatorL
 
 	public void setOwnerPassword(String ownerPassword) {
 		this.ownerPassword = ownerPassword;
-	}
-
-	public boolean isHypergridEnabled() {
-		return hypergridEnabled;
-	}
-
-	public void setHypergridEnabled(boolean hypergridEnabled) {
-		this.hypergridEnabled = hypergridEnabled;
 	}
 
 	@Override

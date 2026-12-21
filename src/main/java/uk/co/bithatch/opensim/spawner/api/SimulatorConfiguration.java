@@ -4,6 +4,8 @@ import java.net.MalformedURLException;
 import java.net.URL;
 
 public interface SimulatorConfiguration {
+	
+	boolean isHypergridEnabled();
 
 	String getBaseHostName();
 
