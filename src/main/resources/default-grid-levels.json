@@ -71,6 +71,7 @@
 					"files": {
 						"/config/sims/%sim.name%/OpenSim.ini": "configuration/standalone/OpenSim.ini",
 						"/config/sims/%sim.name%/config-include/Standalone.ini": "configuration/standalone/config-include/Standalone.ini",
+						"/config/sims/%sim.name%/config-include/StandaloneHypergrid.ini": "configuration/standalone/config-include/StandaloneHypergrid.ini",
 						"/config/sims/%sim.name%/config-include/StandaloneCommon.ini": "configuration/standalone/config-include/StandaloneCommon.ini",
 						"/config/sims/%sim.name%/config-include/osslDefaultEnable.ini": "configuration/standalone/config-include/osslDefaultEnable.ini",
 						"/config/sims/%sim.name%/config-include/osslEnable.ini": "configuration/standalone/config-include/osslEnable.ini",
@@ -104,6 +105,7 @@
 					"files": {
 						"/config/sims/%sim.name%/OpenSim.ini": "configuration/grid/OpenSim.ini",
 						"/config/sims/%sim.name%/config-include/Grid.ini": "configuration/grid/config-include/Grid.ini",
+						"/config/sims/%sim.name%/config-include/GridHypergrid.ini": "configuration/grid/config-include/GridHypergrid.ini",
 						"/config/sims/%sim.name%/config-include/GridCommon.ini": "configuration/grid/config-include/GridCommon.ini",
 						"/config/sims/%sim.name%/config-include/osslDefaultEnable.ini": "configuration/grid/config-include/osslDefaultEnable.ini",
 						"/config/sims/%sim.name%/config-include/osslEnable.ini": "configuration/standalone/config-include/osslEnable.ini",

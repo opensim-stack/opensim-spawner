@@ -7,6 +7,10 @@ public interface SimulatorConfiguration {
 	
 	boolean isHypergridEnabled();
 
+	void enableHypergrid();
+
+	void validateHypergridConfiguration();
+
 	String getBaseHostName();
 
 	URL getBaseURL();

@@ -21,6 +21,7 @@ import uk.co.bithatch.opensim.spawner.service.ApprovalService;
 import uk.co.bithatch.opensim.spawner.service.OpenSimService;
 import uk.co.bithatch.opensim.spawner.service.SimulatorProvisioningService;
 import uk.co.bithatch.opensim.spawner.service.SetupWizardService;
+import uk.co.bithatch.opensim.spawner.service.HypergridProvisioningService;
 import uk.co.bithatch.opensim.spawner.state.StackStateRepository;
 
 @Controller
@@ -31,6 +32,7 @@ public class UiController {
     private final SetupWizardService setupWizardService;
     private final OpenSimService openSimService;
     private final SimulatorProvisioningService simulatorProvisioningService;
+    private final HypergridProvisioningService hypergridProvisioningService;
     private final StackStateRepository gridStateRepository;
 
     public UiController(SpawnerProperties properties,
@@ -38,12 +40,14 @@ public class UiController {
             SetupWizardService setupWizardService,
             OpenSimService openSimService,
             SimulatorProvisioningService simulatorProvisioningService,
+            HypergridProvisioningService hypergridProvisioningService,
             StackStateRepository gridStateRepository) {
         this.properties = properties;
         this.approvalService = approvalService;
         this.setupWizardService = setupWizardService;
         this.openSimService = openSimService;
         this.simulatorProvisioningService = simulatorProvisioningService;
+        this.hypergridProvisioningService = hypergridProvisioningService;
         this.gridStateRepository = gridStateRepository;
     }
 
@@ -298,6 +302,27 @@ public class UiController {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Admin access is required.");
         }
         return setupWizardService.runSetup(payload);
+    }
+
+    @GetMapping(path = "/ui/api/grid/hypergrid", produces = MediaType.APPLICATION_JSON_VALUE)
+    @ResponseBody
+    public Map<String, Object> hypergridStatus(HttpServletRequest request) {
+        requireAdmin(request);
+        return hypergridProvisioningService.status();
+    }
+
+    @PatchMapping(path = "/ui/api/grid/hypergrid", consumes = {
+            MediaType.APPLICATION_FORM_URLENCODED_VALUE,
+            MediaType.MULTIPART_FORM_DATA_VALUE
+    }, produces = MediaType.APPLICATION_JSON_VALUE)
+    @ResponseBody
+    public Map<String, Object> enableHypergrid(@RequestParam boolean enabled, HttpServletRequest request) {
+        requireAdmin(request);
+        if (!enabled) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Hypergrid mode cannot currently be disabled.");
+        }
+        return hypergridProvisioningService.enable();
     }
 
     private boolean requiresGuidedSetup() {

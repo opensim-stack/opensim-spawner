@@ -176,6 +176,9 @@ public Map<String, Object> getContainerGroupStatus(String name) {
 
         var materializedFiles = new ArrayList<java.nio.file.Path>();
         var createdContainerIds = new ArrayList<String>();
+        var inheritHypergrid = !stateRepository.list().isEmpty()
+                && stateRepository.list().stream()
+                        .allMatch(existing -> new OpenSimSimulatorConfiguration(existing, properties).isHypergridEnabled());
         var containerRequestFields = new LinkedHashMap<>(createRequestFields);
         containerRequestFields.remove("ownerFirst");
         containerRequestFields.remove("ownerLast");
@@ -196,6 +199,10 @@ public Map<String, Object> getContainerGroupStatus(String name) {
             LOG.info("Resolved {} container spec(s) for sim {}.", plan.containers().size(), name);
 
             materializeFiles(plan, materializedFiles);
+
+            if (inheritHypergrid) {
+                new OpenSimSimulatorConfiguration(sim, properties).enableHypergrid();
+            }
 
             createdContainerIds.addAll(dockerService.createContainers(plan.containers()));
             LOG.info("Created {} container(s) for sim {}.", createdContainerIds.size(), sim);
@@ -244,6 +251,7 @@ public Map<String, Object> getContainerGroupStatus(String name) {
   public synchronized void reconfigureSimulator(String name, Map<String, String> requestFields) {
     var sim = stateRepository.load(name)
         .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Simulator not found."));
+    var hypergridWasEnabled = new OpenSimSimulatorConfiguration(sim, properties).isHypergridEnabled();
     sim.setRequestFields(requestFields == null ? Map.of() : new LinkedHashMap<>(requestFields));
     stateRepository.save(sim);
 
@@ -261,6 +269,10 @@ public Map<String, Object> getContainerGroupStatus(String name) {
         resolveEnvironment(profileService.component().getConstants(), sim.getRequestFields()));
     var materializedFiles = new ArrayList<java.nio.file.Path>();
     materializeFiles(plan, materializedFiles);
+
+    if (hypergridWasEnabled) {
+      new OpenSimSimulatorConfiguration(sim, properties).enableHypergrid();
+    }
 
     var createdContainerIds = dockerService.createContainers(plan.containers());
     sim.setContainerIds(createdContainerIds);

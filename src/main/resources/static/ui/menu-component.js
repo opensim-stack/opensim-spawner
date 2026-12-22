@@ -44,6 +44,7 @@ class SpawnerSideMenu extends HTMLElement {
   adminMenu(active) {
     return `${this.menuItem('/ui/bots.html', 'Bots', 'bots', active === 'bots')}
       ${this.menuItem('/ui/stack.html', 'Stack', 'stack', active === 'stack')}
+      ${this.menuItem('/ui/grid.html', 'Grid', 'grid', active === 'grid')}
       ${this.menuItem('/ui/network.html', 'Network', 'network', active === 'network')}
       ${this.menuItem('/ui/add-ons.html', 'Add-Ons', 'add-ons', active === 'add-ons')}
       ${this.menuItem('/ui/simulators.html', 'Simulators', 'simulators', active === 'simulators')}
@@ -124,6 +125,8 @@ class SpawnerSideMenu extends HTMLElement {
         return '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="7" width="10" height="8" rx="2"></rect><path d="M8 7V5.8a2 2 0 0 1 4 0V7"></path><circle cx="8" cy="11" r="1"></circle><circle cx="12" cy="11" r="1"></circle><path d="M3.5 9.5h1.5"></path><path d="M15 9.5h1.5"></path></svg>';
       case 'stack':
         return '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6.2 10 3l6 3.2-6 3.2L4 6.2Z"></path><path d="M4 10l6 3.2 6-3.2"></path><path d="M4 13.8 10 17l6-3.2"></path></svg>';
+      case 'grid':
+        return '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.5"></circle><ellipse cx="10" cy="10" rx="3" ry="6.5"></ellipse><path d="M3.8 7.5h12.4M3.8 12.5h12.4"></path></svg>';
       case 'network':
         return '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2"></rect><path d="M6.5 9.2h7"></path><path d="M6.5 11.8h4.5"></path><circle cx="13.7" cy="11.8" r="0.9"></circle></svg>';
       case 'add-ons':
